@@ -4,6 +4,7 @@ Notes:
 * Filtering is supported by using traditional wildcard-matching, but also by file attributes. 
 * File security is enforced as expected through .net and Windows security.
 * Delegates (callbacks) can be used by the caller for every file, folder, and/or file-traversal exceptions. This can be used for progress indicators, logging, etc.
+* Reparse points and temporary files are always skipped.
 
 For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes passed to the constructor dictates the filtering used. `AttrSearchType` follows:
 1. `stExact`: The EXACT combination of attributes on the file must match.  
