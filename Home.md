@@ -5,4 +5,5 @@ Notes:
 * File security is enforced as expected through .net and Windows security.
 * Delegates (callbacks) can be used by the caller for every file, folder, and/or file-traversal exceptions. This can be used for progress indicators, logging, etc.
 
-Currently supports
+Currently targets .Net Standard 2.0 and .Net Framework 4.6.1.
+To use the NuGet package, refer to: [OCSS.Util.DirSearch](https://www.nuget.org/packages/OCSS.Util.DirSearch/)
