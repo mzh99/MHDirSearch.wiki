@@ -34,13 +34,13 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
       logger.AppendLine(errorMsg);
    }
 
-   private void MyOnFolderMatch(DirectoryInfo oneFolder, FileAttributes attr, ref bool cancelFlag) {
+   private void MyOnFolderMatch(DirectoryInfo oneFolder, ref bool cancelFlag) {
       // code to handle folders encountered; this can be used for progress reporting
       // or skipped entirely
       // cancelFlag can be set in callback to cancel searching
    }
 
-   private void MyOnFileMatch(FileInfo oneFile, FileAttributes attr, ref bool cancelFlag) {
+   private void MyOnFileMatch(FileInfo oneFile, ref bool cancelFlag) {
       // code to handle file matching
       // cancelFlag can be set in callback to cancel searching
    }
