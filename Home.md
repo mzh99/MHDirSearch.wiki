@@ -13,7 +13,7 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
 3. `AnyMatch`: (default) Any of the attributes may match. You just need one or more matches.
 4. `IgnoreAttributeMatch`: Do not perform attribute-matching. Typically used with custom attribute-filtering.
 
-##Typical Use:
+**Typical Use:**
 ```
    // Get C# files needing backup
    var ds = new DirSearch("*.cs", @"E:\", AttrSearchType.AnyMatch, FileAttributes.Archive, true);
