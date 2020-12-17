@@ -4,7 +4,7 @@ Notes:
 * Initial filtering is supported by using traditional wildcard-matching and optional file attributes. 
 * File security is enforced as expected through .Net and Windows security.
 * Delegates (callbacks) can be used by the caller for every file, folder, and/or file-traversal exceptions. This can be used for progress indicators, logging, etc. Also, custom attribute filtering can be done in callbacks.
-* Added in version 2.3: Custom folder and file filtering by caller.
+* Added in version 2.3: Custom folder and file filtering ability by the caller.
 * Note: Reparse points on folders are always skipped.
 
 For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes passed to the constructor dictates the filtering used. `AttrSearchType` follows:
