@@ -18,10 +18,10 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
 ```
    // Get C# files needing backup
    var ds = new DirSearch("*.cs", @"E:\", AttrSearchType.AnyMatch, FileAttributes.Archive, true);
-   ds.OnFileMatch += new DirSearch.FileMatch(MyOnFileMatch);
-   ds.OnFolderMatch += new DirSearch.FolderMatch(MyOnFolderMatch);
-   ds.OnFileExcept += new DirSearch.FileExcept(MyFileExcept);
-   ds.OnFolderExcept += new DirSearch.FolderExcept(MyFolderExcept);
+   ds.OnFileMatch += MyOnFileMatch;
+   ds.OnFolderMatch += MyOnFolderMatch;
+   ds.OnFileExcept += MyFileExcept;
+   ds.OnFolderExcept += MyFolderExcept;
    ds.Execute();
    ds.OnFileMatch -= MyOnFileMatch;
    ds.OnFolderMatch -= MyOnFolderMatch;
@@ -31,19 +31,19 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
    private void MyFolderExcept(string errorMsg) {
       logger.AppendLine(errorMsg);
    }
+
    private void MyFileExcept(string errorMsg) {
       logger.AppendLine(errorMsg);
    }
 
-   private void MyOnFolderMatch(DirectoryInfo oneFolder, ref bool cancelFlag) {
-      // code to handle folders encountered; this can be used for progress reporting
-      // or skipped entirely
-      // cancelFlag can be set in callback to cancel searching
+   private bool MyOnFolderMatch(DirectoryInfo oneFolder) {
+      // code to handle folders encountered; this can be used for progress reporting or skipped entirely
+      // return true to cancel; false to continue
    }
 
-   private void MyOnFileMatch(FileInfo oneFile, ref bool cancelFlag) {
+   private bool MyOnFileMatch(FileInfo oneFile) {
       // code to handle file matching
-      // cancelFlag can be set in callback to cancel searching
+      // return true to cancel; false to continue
    }
 ```
 Currently targets .Net Standard 2.0 and .Net Framework 4.6.1.
