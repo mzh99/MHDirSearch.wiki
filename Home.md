@@ -22,7 +22,9 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
    ds.OnFolderMatch += MyOnFolderMatch;
    ds.OnFileExcept += MyFileExcept;
    ds.OnFolderExcept += MyFolderExcept;
+   ds.OnFolderFilter += MyCustomFolderFilter;
    ds.Execute();
+   ds.OnFolderFilter -= MyCustomFolderFilter;
    ds.OnFileMatch -= MyOnFileMatch;
    ds.OnFolderMatch -= MyOnFolderMatch;
    ds.OnFileExcept -= MyFileExcept;
@@ -45,6 +47,12 @@ For attribute filtering, the `AttrSearchType` enumeration and bitwise attributes
       // code to handle file matching
       // return true to cancel; false to continue
    }
+
+   private void MyCustomFolderFilter(DirectoryInfo oneFolder, ref bool skip, ref bool skipChildFolders) {
+      // set skip to true to skip the current folder
+      // set skipChildFolders to true to skip all child folders
+   }
+
 ```
 Currently targets .Net Standard 2.0 and .Net Framework 4.6.1.
 To use the NuGet package, refer to: [OCSS.Util.DirSearch](https://www.nuget.org/packages/OCSS.Util.DirSearch/)
